@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Viết mô tả Shopee, bài đăng Facebook/TikTok và tiêu đề sản phẩm bằng tiếng Việt. Dùng API key xAI của bạn, lưu ngay trên trình duyệt.">
+  <meta name="theme-color" content="#f3ecdf" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161310" media="(prefers-color-scheme: dark)">
+  <title>Viết mô tả bán hàng · Grok Việt</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://skyman8899.github.io/grok-viet-mo-ta/">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#composer">Đến phần nhập sản phẩm</a>
+
+  <div class="wrap">
+    <header class="mast">
+      <div class="brand">
+        <span class="seal" aria-hidden="true">Mô</span>
+        <div>
+          <p class="kicker">Shopee · TikTok Shop · Facebook</p>
+          <h1>Viết mô tả bán hàng</h1>
+        </div>
+      </div>
+      <p class="lede">Nhập thông tin sản phẩm. Grok viết mô tả gạch đầu dòng, bài đăng ngắn và 5 tiêu đề. Bạn sao chép lên shop.</p>
+      <ol class="steps">
+        <li>Nhập sản phẩm</li>
+        <li>Grok viết 3 phần</li>
+        <li>Sao chép lên shop</li>
+      </ol>
+    </header>
+
+    <main>
+      <p id="status" class="status" role="status" hidden></p>
+      <div id="error" class="banner" role="alert" hidden></div>
+
+      <div class="layout">
+        <form id="composer" class="panel" novalidate>
+          <details id="settings" class="settings">
+            <summary>
+              <span>Cài đặt API</span>
+              <span id="key-state" class="chip">Chưa có key</span>
+            </summary>
+
+            <div class="settings-body">
+              <label class="field" for="api-key">
+                <span>API key xAI của bạn</span>
+                <span class="key-row">
+                  <input id="api-key" name="apiKey" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Dán key từ console.x.ai" inputmode="text">
+                </span>
+              </label>
+              <div class="key-actions">
+                <button type="button" class="btn btn-ghost" id="toggle-key" aria-pressed="false">Hiện key</button>
+                <button type="button" class="btn btn-ghost" id="clear-key">Xóa key</button>
+                <a class="btn btn-ghost" href="https://console.x.ai" target="_blank" rel="noopener noreferrer">Mở console.x.ai</a>
+              </div>
+              <p class="hint privacy">Key chỉ lưu trong trình duyệt này (localStorage) và chỉ được gửi tới api.x.ai khi bạn bấm Tạo nội dung. Công cụ không có máy chủ riêng.</p>
+
+              <label class="field" for="model">
+                <span>Model</span>
+                <input id="model" name="model" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="grok-4.7" placeholder="grok-4.7">
+              </label>
+              <p class="hint">Mặc định <code>grok-4.7</code>. Đổi được nếu tài khoản của bạn dùng model khác. <a href="https://docs.x.ai/developers/models" target="_blank" rel="noopener noreferrer">Xem danh sách model</a>.</p>
+            </div>
+          </details>
+
+          <div class="grid-2">
+            <label class="field" for="name">
+              <span>Tên sản phẩm</span>
+              <input id="name" name="name" type="text" autocomplete="off" aria-required="true" placeholder="Ví dụ: Túi tote canvas thêu hoa sen">
+            </label>
+            <label class="field" for="category">
+              <span>Ngành hàng</span>
+              <input id="category" name="category" type="text" autocomplete="off" placeholder="Ví dụ: Thời trang và phụ kiện">
+            </label>
+          </div>
+
+          <label class="field" for="features">
+            <span>Đặc điểm nổi bật</span>
+            <textarea id="features" name="features" aria-required="true" placeholder="Mỗi ý một dòng: chất liệu, kích thước, cách dùng…"></textarea>
+            <span class="hint">Ghi đúng thông số bạn muốn giữ. Công cụ không bịa chứng nhận hay số lượt bán.</span>
+          </label>
+
+          <div class="grid-2">
+            <label class="field" for="price">
+              <span>Giá</span>
+              <input id="price" name="price" type="text" autocomplete="off" inputmode="text" placeholder="189.000đ">
+            </label>
+          </div>
+
+          <label class="field" for="audience">
+            <span>Đối tượng khách hàng</span>
+            <input id="audience" name="audience" type="text" autocomplete="off" placeholder="Nữ 20–35, đi học hoặc đi làm">
+          </label>
+
+          <fieldset>
+            <legend>Giọng văn</legend>
+            <div class="pills">
+              <label class="pill"><input type="radio" name="tone" value="thân thiện" checked><span>Thân thiện</span></label>
+              <label class="pill"><input type="radio" name="tone" value="chuyên nghiệp"><span>Chuyên nghiệp</span></label>
+              <label class="pill"><input type="radio" name="tone" value="hài hước"><span>Hài hước</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Nền tảng</legend>
+            <div class="pills">
+              <label class="pill"><input type="radio" name="platform" value="Shopee" checked><span>Shopee</span></label>
+              <label class="pill"><input type="radio" name="platform" value="TikTok Shop"><span>TikTok Shop</span></label>
+              <label class="pill"><input type="radio" name="platform" value="Facebook"><span>Facebook</span></label>
+            </div>
+            <p class="hint">Mô tả luôn theo kiểu Shopee. Bài đăng và tiêu đề nghiêng theo nền tảng bạn chọn.</p>
+          </fieldset>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-primary" id="generate">Tạo nội dung</button>
+            <button type="button" class="btn btn-ghost" id="sample">Dùng thử với dữ liệu mẫu</button>
+          </div>
+        </form>
+
+        <section id="results" class="results" aria-labelledby="results-heading" aria-busy="false">
+          <h2 id="results-heading" class="visually-hidden">Kết quả</h2>
+
+          <article class="output-card" data-section="description">
+            <header class="output-head">
+              <div>
+                <p class="eyebrow">01 · Shopee</p>
+                <h3>Mô tả sản phẩm</h3>
+                <p class="output-note">Gạch đầu dòng, dễ quét trên điện thoại</p>
+              </div>
+              <button type="button" class="btn btn-ghost copy-btn" data-copy="description" disabled>Sao chép</button>
+            </header>
+            <div id="out-description" class="output-body"></div>
+          </article>
+
+          <article class="output-card" data-section="post">
+            <header class="output-head">
+              <div>
+                <p class="eyebrow">02 · Bài đăng</p>
+                <h3>Bài đăng bán hàng</h3>
+                <p class="output-note" id="post-note">Caption ngắn để chia sẻ, kèm hashtag</p>
+              </div>
+              <button type="button" class="btn btn-ghost copy-btn" data-copy="post" disabled>Sao chép</button>
+            </header>
+            <div id="out-post" class="output-body"></div>
+          </article>
+
+          <article class="output-card" data-section="titles">
+            <header class="output-head">
+              <div>
+                <p class="eyebrow">03 · Tiêu đề</p>
+                <h3>5 tiêu đề</h3>
+                <p class="output-note">Chọn một dòng rồi chép, hoặc chép cả năm</p>
+              </div>
+              <button type="button" class="btn btn-ghost copy-btn" data-copy="titles" disabled>Sao chép</button>
+            </header>
+            <div id="out-titles" class="output-body"></div>
+          </article>
+        </section>
+      </div>
+
+      <section class="history-wrap" aria-labelledby="history-heading">
+        <div class="section-head">
+          <h2 id="history-heading">Lịch sử 10 lần gần nhất</h2>
+          <button type="button" class="btn btn-text" id="clear-history">Xóa lịch sử</button>
+        </div>
+        <p id="history-empty" class="hint">Chưa có lần tạo nào. Lịch sử chỉ lưu trên máy bạn.</p>
+        <ol id="history-list" class="history-list"></ol>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Key API nằm trên trình duyệt của bạn và chỉ được gửi tới <a href="https://api.x.ai" target="_blank" rel="noopener noreferrer">api.x.ai</a>.</p>
+      <p>Công cụ tĩnh, giấy phép MIT. <a href="https://github.com/Skyman8899/grok-viet-mo-ta" target="_blank" rel="noopener noreferrer">Mã nguồn</a>. Được xây dựng với sự hỗ trợ của trợ lý Grok.</p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript>
+    <p class="banner noscript">Công cụ cần JavaScript để gọi Grok. Hãy bật JavaScript rồi tải lại trang.</p>
+  </noscript>
+  <script src="app.js"></script>
+</body>
+</html>
